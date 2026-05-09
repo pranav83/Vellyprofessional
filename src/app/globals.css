@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  /* ── Velly Professional Brand Colours ── */
+
+  /* Primary: Deep Purple */
+  --purple: #2d1b6b;
+  --purple-dark: #1e1149;
+  --purple-mid: #3d2a9e;
+  --purple-light: #5b40c0;
+  --purple-50: #f3f0ff;
+  --purple-100: #e5dcff;
+
+  /* Accent: Hot Magenta / Pink */
+  --magenta: #d91e8c;
+  --magenta-dark: #b01572;
+  --magenta-light: #f032a8;
+  --magenta-50: #fff0f8;
+  --magenta-100: #ffd6ef;
+
+  /* Gradient (V-mark: magenta → purple) */
+  --brand-gradient: linear-gradient(135deg, #d91e8c 0%, #7b2fbe 50%, #2d1b6b 100%);
+
+  /* Neutrals */
+  --white: #ffffff;
+  --off-white: #f8f7ff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+}
+
+@theme {
+  --color-purple: var(--purple);
+  --color-purple-dark: var(--purple-dark);
+  --color-purple-mid: var(--purple-mid);
+  --color-purple-light: var(--purple-light);
+  --color-magenta: var(--magenta);
+  --color-magenta-dark: var(--magenta-dark);
+  --color-magenta-light: var(--magenta-light);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--gray-900);
+  line-height: 1.6;
+}
+
+/* Accessibility: Skip navigation link */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-nav:focus {
+  top: 0;
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Gradient utilities */
+.gradient-navy {
+  background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 50%, var(--purple-mid) 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(
+    135deg,
+    #1e1149 0%,
+    #2d1b6b 45%,
+    #1a0d3d 80%,
+    #0d0820 100%
+  );
+}
+
+/* Brand gradient (logo gradient) */
+.gradient-brand {
+  background: var(--brand-gradient);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Animated underline for links */
+.animated-underline {
+  position: relative;
+}
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--magenta);
+  transition: width 0.3s ease;
+}
+.animated-underline:hover::after,
+.animated-underline:focus::after {
+  width: 100%;
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+/* Blog prose styles */
+.prose-navy {
+  color: var(--gray-700);
+  max-width: 65ch;
+}
+.prose-navy h2 {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-navy h3 {
+  color: var(--navy-dark);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-navy a {
+  color: var(--navy);
+  text-decoration: underline;
+}
+.prose-navy ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--navy);
+  border-radius: 3px;
+}
+
+/* Print */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide Next.js dev indicator */
+[data-nextjs-watermark] {
+  display: none !important;
+}
+
+/* Hide Next.js dev tools button */
+button[title*="Next.js"],
+button[aria-label*="Next.js"],
+button[title*="Dev Tools"] {
+  display: none !important;
+}
