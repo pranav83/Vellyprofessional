@@ -142,37 +142,14 @@ export function ChatBot({ open, onClose }: { open: boolean; onClose: () => void 
         throw new Error(`API ${res.status}: ${body}`);
       }
 
-      const reader = res.body!.getReader();
-      const decoder = new TextDecoder();
-      let fullContent = "";
+      const data = await res.json();
+      const fullContent: string = data.content ?? "";
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split("\n");
-
-        for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
-          const data = line.slice(6).trim();
-          if (data === "[DONE]") break;
-          try {
-            const parsed = JSON.parse(data);
-            const delta = parsed.choices?.[0]?.delta?.content;
-            if (delta) {
-              fullContent += delta;
-              setMessages((prev) => {
-                const next = [...prev];
-                next[next.length - 1] = { role: "assistant", content: fullContent };
-                return next;
-              });
-            }
-          } catch {
-            // non-JSON SSE lines are fine to skip
-          }
-        }
-      }
+      setMessages((prev) => {
+        const next = [...prev];
+        next[next.length - 1] = { role: "assistant", content: fullContent };
+        return next;
+      });
 
       // Check if model wants to confirm a booking
       const booking = parseBookingPayload(fullContent);
